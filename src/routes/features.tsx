@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BookOpen, FileSearch, MessageSquare, Quote, Sparkles, Tags } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { Card, CardContent } from "@/components/ui/card";
+
 
 export const Route = createFileRoute("/features")({
   head: () => ({
