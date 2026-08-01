@@ -4,6 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, Download, Loader2, RefreshCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/layout/app-shell";
+import { ConfirmDelete } from "@/components/common/confirm-delete";
+
 import { PaperChat } from "@/components/paper/paper-chat";
 import { PaperCitations } from "@/components/paper/paper-citations";
 import { Badge } from "@/components/ui/badge";
