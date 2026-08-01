@@ -29,7 +29,7 @@ export function AppShell({
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border/70 bg-card/50 px-4 py-5 lg:flex">
         <Logo />
         <nav className="mt-8 flex flex-1 flex-col gap-1">
@@ -71,7 +71,17 @@ export function AppShell({
           <div className="flex items-center gap-2">
             {actions}
             <ThemeToggle />
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Sign out"
+              className="min-h-11 min-w-11 lg:hidden"
+              onClick={signOut}
+            >
+              <LogOut className="size-4" />
+            </Button>
           </div>
+
         </header>
 
         <nav className="flex gap-1 overflow-x-auto border-b border-border/70 px-3 py-2 lg:hidden">

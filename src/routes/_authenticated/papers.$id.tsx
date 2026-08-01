@@ -4,6 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, Download, Loader2, RefreshCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/layout/app-shell";
+import { ConfirmDelete } from "@/components/common/confirm-delete";
+
 import { PaperChat } from "@/components/paper/paper-chat";
 import { PaperCitations } from "@/components/paper/paper-citations";
 import { Badge } from "@/components/ui/badge";
@@ -58,7 +60,13 @@ function PaperPage() {
   const queryClient = useQueryClient();
   const reprocess = useServerFn(processPaper);
 
-  const paper = useQuery({ queryKey: ["paper", id], queryFn: () => getPaper(id) });
+  const paper = useQuery({
+    queryKey: ["paper", id],
+    queryFn: () => getPaper(id),
+    refetchInterval: (query) =>
+      query.state.data && ["uploaded", "processing"].includes(query.state.data.status) ? 5000 : false,
+  });
+
   const analysis = useQuery({ queryKey: ["analysis", id], queryFn: () => getAnalysis(id) });
   const summary = useQuery({ queryKey: ["summary", id], queryFn: () => getSummary(id) });
   const pdfUrl = useQuery({
@@ -112,15 +120,29 @@ function PaperPage() {
       description={paper.data.file_name}
       actions={
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" onClick={() => rerun.mutate()} disabled={rerun.isPending}>
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-label="Re-run analysis"
+            onClick={() => rerun.mutate()}
+            disabled={rerun.isPending}
+          >
             {rerun.isPending ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => remove.mutate()} aria-label="Delete paper">
-            <Trash2 className="size-4" />
-          </Button>
+          <ConfirmDelete onConfirm={() => remove.mutate()}>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label="Delete paper"
+              className="text-muted-foreground hover:text-destructive"
+            >
+              <Trash2 className="size-4" />
+            </Button>
+          </ConfirmDelete>
         </div>
       }
     >
+
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <Button asChild variant="ghost" size="sm">
           <Link to="/history">

@@ -71,11 +71,12 @@ export function SiteHeader() {
                   </Link>
                 ))}
                 <Link
-                  to="/auth"
+                  to={user ? "/dashboard" : "/auth"}
                   className="mt-4 rounded-md bg-primary px-3 py-2 text-center text-sm font-semibold text-primary-foreground"
                 >
-                  Sign in
+                  {user ? "Open workspace" : "Sign in"}
                 </Link>
+
               </nav>
             </SheetContent>
           </Sheet>

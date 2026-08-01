@@ -31,7 +31,7 @@ function Page() {
   const [sent, setSent] = useState(false);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-background">
       <SiteHeader />
       <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-24">
         <h1 className="text-4xl font-bold tracking-tight text-foreground">Contact</h1>

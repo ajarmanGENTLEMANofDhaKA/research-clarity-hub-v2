@@ -14,7 +14,12 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function DashboardPage() {
   const stats = useQuery({ queryKey: ["stats"], queryFn: getDashboardStats });
-  const papers = useQuery({ queryKey: ["papers"], queryFn: listPapers });
+  const papers = useQuery({
+    queryKey: ["papers"],
+    queryFn: listPapers,
+    refetchInterval: (query) =>
+      (query.state.data ?? []).some((p) => p.status === "uploaded" || p.status === "processing") ? 5000 : false,
+  });
   const recent = (papers.data ?? []).slice(0, 5);
 
   const cards = [

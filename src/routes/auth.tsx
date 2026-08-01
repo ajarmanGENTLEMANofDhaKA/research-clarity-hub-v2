@@ -120,7 +120,7 @@ function AuthPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background px-5 py-14">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center bg-background px-5 py-14">
       <div className="grid-backdrop absolute inset-0 opacity-60" aria-hidden />
 
       <div className="relative w-full max-w-md">

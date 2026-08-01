@@ -4,6 +4,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/layout/app-shell";
+import { ConfirmDelete } from "@/components/common/confirm-delete";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -18,7 +20,12 @@ export const Route = createFileRoute("/_authenticated/history")({
 function HistoryPage() {
   const [query, setQuery] = useState("");
   const queryClient = useQueryClient();
-  const papers = useQuery({ queryKey: ["papers"], queryFn: listPapers });
+  const papers = useQuery({
+    queryKey: ["papers"],
+    queryFn: listPapers,
+    refetchInterval: (query) =>
+      (query.state.data ?? []).some((p) => p.status === "uploaded" || p.status === "processing") ? 5000 : false,
+  });
 
   const remove = useMutation({
     mutationFn: (paper: PaperRow) => deletePaper(paper),
@@ -80,16 +87,19 @@ function HistoryPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant={paper.status === "ready" ? "default" : "secondary"}>{paper.status}</Badge>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Delete paper"
-                    onClick={() => remove.mutate(paper)}
-                    disabled={remove.isPending}
-                  >
-                    <Trash2 className="size-4" />
-                  </Button>
+                  <ConfirmDelete onConfirm={() => remove.mutate(paper)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Delete ${paper.title}`}
+                      className="min-h-11 min-w-11 text-muted-foreground hover:text-destructive"
+                      disabled={remove.isPending}
+                    >
+                      <Trash2 className="size-4" />
+                    </Button>
+                  </ConfirmDelete>
                 </div>
+
               </CardContent>
             </Card>
           ))}

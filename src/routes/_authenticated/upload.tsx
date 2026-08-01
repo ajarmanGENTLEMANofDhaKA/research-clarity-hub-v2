@@ -66,7 +66,12 @@ function UploadPage() {
             role="button"
             tabIndex={0}
             onClick={() => !busy && inputRef.current?.click()}
-            onKeyDown={(e) => e.key === "Enter" && inputRef.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                inputRef.current?.click();
+              }
+            }}
             onDragOver={(e) => {
               e.preventDefault();
               setDragging(true);
@@ -93,6 +98,7 @@ function UploadPage() {
             <input
               ref={inputRef}
               type="file"
+              aria-label="Choose a PDF to analyze"
               accept="application/pdf,.pdf"
               className="hidden"
               onChange={(e) => pick(e.target.files?.[0] ?? null)}
