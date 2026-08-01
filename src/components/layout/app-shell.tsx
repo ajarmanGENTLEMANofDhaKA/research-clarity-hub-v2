@@ -71,7 +71,17 @@ export function AppShell({
           <div className="flex items-center gap-2">
             {actions}
             <ThemeToggle />
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Sign out"
+              className="min-h-11 min-w-11 lg:hidden"
+              onClick={signOut}
+            >
+              <LogOut className="size-4" />
+            </Button>
           </div>
+
         </header>
 
         <nav className="flex gap-1 overflow-x-auto border-b border-border/70 px-3 py-2 lg:hidden">
