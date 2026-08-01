@@ -58,7 +58,13 @@ function PaperPage() {
   const queryClient = useQueryClient();
   const reprocess = useServerFn(processPaper);
 
-  const paper = useQuery({ queryKey: ["paper", id], queryFn: () => getPaper(id) });
+  const paper = useQuery({
+    queryKey: ["paper", id],
+    queryFn: () => getPaper(id),
+    refetchInterval: (query) =>
+      query.state.data && ["uploaded", "processing"].includes(query.state.data.status) ? 5000 : false,
+  });
+
   const analysis = useQuery({ queryKey: ["analysis", id], queryFn: () => getAnalysis(id) });
   const summary = useQuery({ queryKey: ["summary", id], queryFn: () => getSummary(id) });
   const pdfUrl = useQuery({
