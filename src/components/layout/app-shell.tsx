@@ -29,7 +29,7 @@ export function AppShell({
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border/70 bg-card/50 px-4 py-5 lg:flex">
         <Logo />
         <nav className="mt-8 flex flex-1 flex-col gap-1">
