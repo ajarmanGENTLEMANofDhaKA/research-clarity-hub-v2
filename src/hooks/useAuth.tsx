@@ -40,8 +40,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    window.location.assign("/auth");
+    await router.navigate({ to: "/auth", replace: true });
   };
+
 
   return (
     <AuthContext.Provider value={{ session, user: session?.user ?? null, loading, signOut }}>
