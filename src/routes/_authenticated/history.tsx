@@ -80,16 +80,19 @@ function HistoryPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant={paper.status === "ready" ? "default" : "secondary"}>{paper.status}</Badge>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Delete paper"
-                    onClick={() => remove.mutate(paper)}
-                    disabled={remove.isPending}
-                  >
-                    <Trash2 className="size-4" />
-                  </Button>
+                  <ConfirmDelete onConfirm={() => remove.mutate(paper)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Delete ${paper.title}`}
+                      className="min-h-11 min-w-11 text-muted-foreground hover:text-destructive"
+                      disabled={remove.isPending}
+                    >
+                      <Trash2 className="size-4" />
+                    </Button>
+                  </ConfirmDelete>
                 </div>
+
               </CardContent>
             </Card>
           ))}
