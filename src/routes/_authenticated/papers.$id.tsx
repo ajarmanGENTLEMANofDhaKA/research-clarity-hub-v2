@@ -118,15 +118,29 @@ function PaperPage() {
       description={paper.data.file_name}
       actions={
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" onClick={() => rerun.mutate()} disabled={rerun.isPending}>
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-label="Re-run analysis"
+            onClick={() => rerun.mutate()}
+            disabled={rerun.isPending}
+          >
             {rerun.isPending ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => remove.mutate()} aria-label="Delete paper">
-            <Trash2 className="size-4" />
-          </Button>
+          <ConfirmDelete onConfirm={() => remove.mutate()}>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label="Delete paper"
+              className="text-muted-foreground hover:text-destructive"
+            >
+              <Trash2 className="size-4" />
+            </Button>
+          </ConfirmDelete>
         </div>
       }
     >
+
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <Button asChild variant="ghost" size="sm">
           <Link to="/history">
