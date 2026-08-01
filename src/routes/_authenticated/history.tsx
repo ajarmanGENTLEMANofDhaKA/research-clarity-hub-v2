@@ -20,7 +20,12 @@ export const Route = createFileRoute("/_authenticated/history")({
 function HistoryPage() {
   const [query, setQuery] = useState("");
   const queryClient = useQueryClient();
-  const papers = useQuery({ queryKey: ["papers"], queryFn: listPapers });
+  const papers = useQuery({
+    queryKey: ["papers"],
+    queryFn: listPapers,
+    refetchInterval: (query) =>
+      (query.state.data ?? []).some((p) => p.status === "uploaded" || p.status === "processing") ? 5000 : false,
+  });
 
   const remove = useMutation({
     mutationFn: (paper: PaperRow) => deletePaper(paper),
